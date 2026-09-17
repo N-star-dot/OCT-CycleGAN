@@ -91,11 +91,11 @@ Example outputs from the model (saved during training):
 
 | Normal → CNV | CNV → Normal |
 |:---:|:---:|
-| ![Fake CNV](saved_images/cnv_0.png) | ![Fake Normal](saved_images/normal_0.png) |
+| ![Fake CNV](assets/cnv_0.png) | ![Fake Normal](assets/normal_0.png) |
 
 | Difference map | Disease overlay |
 |:---:|:---:|
-| ![Difference map](saved_overlays/diff_map_0.png) | ![Disease overlay](saved_overlays/disease_overlay_0.png) |
+| ![Difference map](assets/diff_map_0.png) | ![Disease overlay](assets/disease_overlay_0.png) |
 
 ## Architecture
 
