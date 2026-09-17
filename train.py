@@ -9,7 +9,7 @@ from torch.utils.data import DataLoader
 
 import config
 from config import (
-    DEVICE, TRAIN_DIR, VAL_DIR, LEARNING_RATE, BATCH_SIZE,
+    DEVICE, USE_AMP, TRAIN_DIR, VAL_DIR, LEARNING_RATE, BATCH_SIZE,
     LAMBDA_IDENTITY, LAMBDA_CYCLE, NUM_WORKERS, NUM_EPOCHS,
     LOAD_MODEL, SAVE_MODEL,
     CHECKPOINT_GEN_N, CHECKPOINT_GEN_C,
@@ -69,7 +69,7 @@ def train_fn(disc_N, disc_C, gen_C, gen_N, loader, opt_disc, opt_gen, l1, mse, d
         cnv = cnv.to(DEVICE)
 
         # ── Train Discriminators ──────────────────────────────────────────────
-        with torch.amp.autocast("cuda" if torch.cuda.is_available() else "cpu"):
+        with torch.amp.autocast(DEVICE, enabled=USE_AMP):
             fake_normal = gen_N(cnv)
             D_N_real = disc_N(normal)
             D_N_fake = disc_N(fake_normal.detach())
@@ -92,7 +92,7 @@ def train_fn(disc_N, disc_C, gen_C, gen_N, loader, opt_disc, opt_gen, l1, mse, d
         d_scaler.update()
 
         # ── Train Generators ──────────────────────────────────────────────────
-        with torch.amp.autocast("cuda" if torch.cuda.is_available() else "cpu"):
+        with torch.amp.autocast(DEVICE, enabled=USE_AMP):
             # Adversarial loss
             D_N_fake = disc_N(fake_normal)
             D_C_fake = disc_C(fake_cnv)
@@ -200,8 +200,8 @@ def main():
         pin_memory=True,
     )
 
-    g_scaler = torch.amp.GradScaler("cuda" if torch.cuda.is_available() else "cpu")
-    d_scaler = torch.amp.GradScaler("cuda" if torch.cuda.is_available() else "cpu")
+    g_scaler = torch.amp.GradScaler(DEVICE, enabled=USE_AMP)
+    d_scaler = torch.amp.GradScaler(DEVICE, enabled=USE_AMP)
 
     for epoch in range(NUM_EPOCHS):
         train_fn(disc_N, disc_C, gen_C, gen_N, loader, opt_disc, opt_gen, L1, mse, d_scaler, g_scaler)

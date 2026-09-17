@@ -3,6 +3,9 @@ import albumentations as A
 from albumentations.pytorch import ToTensorV2
 
 DEVICE = "cuda" if torch.cuda.is_available() else "cpu"
+# Mixed precision (autocast + GradScaler) only helps on CUDA. On CPU the bfloat16
+# autocast path gives no speedup and can crash, so enable AMP only on GPU.
+USE_AMP = torch.cuda.is_available()
 TRAIN_DIR = "data/train"
 VAL_DIR = "data/val"
 LEARNING_RATE = 1e-5
