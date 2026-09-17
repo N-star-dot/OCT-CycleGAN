@@ -85,6 +85,18 @@ Four checkpoint files are saved after each epoch (if `SAVE_MODEL = True`):
 
 To resume training from checkpoints, set `LOAD_MODEL = True` in `config.py`.
 
+## Results
+
+Example outputs from the model (saved during training):
+
+| Normal → CNV | CNV → Normal |
+|:---:|:---:|
+| ![Fake CNV](saved_images/cnv_0.png) | ![Fake Normal](saved_images/normal_0.png) |
+
+| Difference map | Disease overlay |
+|:---:|:---:|
+| ![Difference map](saved_overlays/diff_map_0.png) | ![Disease overlay](saved_overlays/disease_overlay_0.png) |
+
 ## Architecture
 
 - **Generator**: ResNet-based encoder-decoder with 9 residual blocks (256×256 input).
